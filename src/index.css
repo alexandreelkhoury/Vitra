@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  background-color: #0a0a0f;
+  color: #e2e8f0;
+  font-family: 'Barlow', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100%;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #252535; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #363650; }
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Glow animation for achieved goals */
+@keyframes goal-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  50% { box-shadow: 0 0 12px 2px rgba(16, 185, 129, 0.25); }
+}
+
+@keyframes ring-glow {
+  0%, 100% { filter: drop-shadow(0 0 0px rgba(16, 185, 129, 0)); }
+  50% { filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.5)); }
+}
+
+@layer components {
+  .card {
+    @apply bg-[#13131a] border border-[#252535] rounded-xl transition-colors duration-200;
+  }
+  .card-interactive {
+    @apply card hover:border-[#363650] hover:bg-[#15151e] cursor-pointer;
+  }
+  .card-elevated {
+    @apply bg-[#1c1c26] border border-[#252535] rounded-xl;
+  }
+  .btn-primary {
+    @apply bg-indigo-500 hover:bg-indigo-400 active:scale-95 text-white font-medium px-4 py-2 rounded-lg transition-all duration-150 flex items-center gap-2 cursor-pointer;
+  }
+  .btn-secondary {
+    @apply bg-[#1c1c26] hover:bg-[#252535] active:scale-95 border border-[#252535] text-slate-300 font-medium px-4 py-2 rounded-lg transition-all duration-150 flex items-center gap-2 cursor-pointer;
+  }
+  .btn-ghost {
+    @apply hover:bg-[#1c1c26] text-slate-400 hover:text-slate-200 font-medium px-3 py-2 rounded-lg transition-all duration-150 flex items-center gap-2 cursor-pointer;
+  }
+  .input {
+    @apply bg-[#1c1c26] border border-[#252535] text-slate-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 transition-all duration-150 w-full placeholder:text-slate-600;
+  }
+  .label {
+    @apply text-xs font-medium text-slate-500 uppercase tracking-wider;
+  }
+  /* Barlow Condensed for large numbers — athletic, fitness feel */
+  .stat-value {
+    @apply text-2xl font-bold text-slate-100 tabular-nums;
+    font-family: 'Barlow Condensed', system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+  .stat-label {
+    @apply text-xs text-slate-500 font-medium;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+  /* Goal achieved glow */
+  .goal-achieved {
+    animation: goal-pulse 2s ease-in-out infinite;
+  }
+  .ring-achieved {
+    animation: ring-glow 2s ease-in-out infinite;
+  }
+  /* Empty state helper */
+  .empty-state {
+    @apply flex flex-col items-center gap-3 py-8 text-center;
+  }
+  .empty-state-icon {
+    @apply w-12 h-12 rounded-2xl bg-[#1c1c26] border border-[#252535] flex items-center justify-center;
+  }
+}
